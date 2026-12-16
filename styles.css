@@ -250,3 +250,7 @@ body.is-locked{overflow:hidden}
 .lec-name-en{font-size:12px; color:var(--muted); direction:ltr; text-align:right}
 .m-gloss{margin-top:6px}
 .m-gloss .gloss{margin-top:0; background:#fafbfc}
+
+/* ---------- link back to the subject hub ---------- */
+.foot-btn.hub{color:var(--accent); border-color:#a7f3d0; background:#ecfdf5; text-decoration:none}
+.foot-btn.hub:active{background:#d1fae5}
