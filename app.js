@@ -34,6 +34,9 @@
     gloss: document.getElementById('gloss'),
     feedback: document.getElementById('feedback'),
     qNote: document.getElementById('qNote'),
+    study: document.getElementById('studyBlock'),
+    terms: document.getElementById('termsList'),
+    explain: document.getElementById('explainText'),
     mistakesView: document.getElementById('mistakesView'),
     mistakesSummary: document.getElementById('mistakesSummary'),
     mistakeFilters: document.getElementById('mistakeFilters'),
@@ -316,6 +319,36 @@
     renderQuiz();
   }
 
+  function renderStudy(q, a) {
+    if (!el.study) return;
+    if (a === undefined || a === null) {
+      el.study.hidden = true;
+      el.terms.innerHTML = '';
+      el.explain.textContent = '';
+      return;
+    }
+    el.terms.innerHTML = '';
+    (q.g || []).forEach(function (pair) {
+      var li = document.createElement('li');
+      var en = document.createElement('span');
+      en.className = 'term-en';
+      en.setAttribute('dir', 'ltr');
+      en.textContent = pair[0];
+      var eq = document.createElement('span');
+      eq.className = 'term-eq';
+      eq.textContent = '=';
+      var ar = document.createElement('span');
+      ar.className = 'term-ar';
+      ar.textContent = pair[1];
+      li.appendChild(en);
+      li.appendChild(eq);
+      li.appendChild(ar);
+      el.terms.appendChild(li);
+    });
+    el.explain.textContent = q.explain || '';
+    el.study.hidden = !(q.g && q.g.length) && !q.explain;
+  }
+
   function renderQuiz() {
     var lec = byId(state.lec);
     if (!lec) { renderHome(); return; }
@@ -364,7 +397,7 @@
       el.options.appendChild(b);
     });
 
-    var g = glossNode(q);
+    var g = (a === undefined || a === null) ? glossNode(q) : null;
     if (g) {
       el.gloss.innerHTML = '';
       while (g.firstChild) el.gloss.appendChild(g.firstChild);
@@ -393,6 +426,8 @@
       el.qNote.hidden = true;
       el.qNote.textContent = '';
     }
+
+    renderStudy(q, a);
 
     el.prev.disabled = i === 0;
     el.next.disabled = i === lec.q.length - 1;
@@ -540,6 +575,12 @@
         wrap.className = 'm-gloss';
         wrap.appendChild(gm);
         body.appendChild(wrap);
+      }
+      if (it.q.explain) {
+        var ex = document.createElement('div');
+        ex.className = 'm-explain';
+        ex.textContent = it.q.explain;
+        body.appendChild(ex);
       }
       body.appendChild(btn);
       card.appendChild(body);
